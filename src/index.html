@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Today's List</title>
+
+    <!-- This tells Webpack where to find the JavaScript that starts the app.
+       type="module" allows that JavaScript to import code from other files. -->
+    <script type="module" src="./index.js"></script>
+</head>
+
+<body>
+    <main class="workspace">
+        <header>
+            <h1>Today’s List</h1>
+            <!-- JS writes feedback here. role="status" allows assistive technology
+           to announce a result without moving keyboard focus. -->
+            <p id="status" role="status"></p>
+        </header>
+
+        <aside aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Projects</h2>
+
+            <!-- One list item and button will be created for each saved project. -->
+            <ul id="projects"></ul>
+
+            <form id="project-form">
+                <!-- for connects the label to the input's id, so clicking the label
+             focuses the input. name tells FormData what key to use. -->
+                <label for="project-name">New project</label>
+                <input id="project-name" name="name" maxlength="60" required>
+                <button type="submit">Add project</button>
+            </form>
+        </aside>
+
+        <section aria-labelledby="project-heading">
+            <!-- tabindex="-1" lets JS focus this heading after switching projects. -->
+            <h2 id="project-heading" tabindex="-1">Inbox</h2>
+            <ul id="tasks"></ul>
+
+            <!-- The same form handles adding and editing. JavaScript changes its
+           heading and remembers the task ID when someone chooses Edit. -->
+            <form id="task-form" aria-labelledby="form-heading">
+                <h3 id="form-heading">New task</h3>
+
+                <label for="task-title">Title</label>
+                <input id="task-title" name="title" maxlength="120" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+
+                <label for="due-date">Due date</label>
+                <input id="due-date" name="dueDate" type="date" max="9999-12-31" required>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label for="destination">Project</label>
+                <!-- JavaScript adds an option for every available project.
+             When editing, choosing another project moves the task there. -->
+                <select id="destination" name="projectId"></select>
+
+                <div class="actions">
+                    <button type="submit" id="save-task">Add task</button>
+
+                    <!-- type="button" keeps Cancel from submitting the form.
+               hidden keeps it out of the way until an edit begins. -->
+                    <button type="button" id="cancel-edit" hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>
