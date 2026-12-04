@@ -1,0 +1,133 @@
+/* Include padding and borders inside the widths we set below. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #172d34;
+    background: #edf4ef;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.workspace {
+    /* Cap the layout's width on large screens and leave space at both edges. */
+    width: min(65rem, calc(100% - 2rem));
+    margin: 2rem auto;
+    display: grid;
+
+    /* The first column is the sidebar. The second takes the remaining room.
+     minmax(0, 1fr) lets the second column shrink on smaller screens. */
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+/* Start the header at the first Grid line and end at the last one. */
+.workspace>header {
+    grid-column: 1 / -1;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.75rem;
+}
+
+#status {
+    min-height: 1.5em;
+}
+
+aside,
+section {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: white;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li+li {
+    margin-top: 0.5rem;
+}
+
+/* A one-column Grid gives the label and each input their own row. */
+form {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+    color: inherit;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select,
+button {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #889da3;
+    border-radius: 0.35rem;
+}
+
+button {
+    background: #eff7f0;
+    cursor: pointer;
+}
+
+/* JavaScript marks the active project button with aria-current="true". */
+button[aria-current="true"] {
+    color: white;
+    background: #245641;
+}
+
+summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.task {
+    padding: 0.65rem;
+    border-inline-start: 0.25rem solid #5d7882;
+    background: #f6f8f8;
+}
+
+/* Color reinforces the written priority. The label still says "high priority". */
+.task[data-priority="high"] {
+    border-inline-start-color: #a6412b;
+}
+
+.task[data-complete="true"] summary {
+    color: #45615b;
+    text-decoration: line-through;
+}
+
+/* Keep related controls together and allow them to wrap if space is tight. */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Keyboard users need to see which control will activate next. */
+:focus-visible {
+    outline: 0.17rem solid #215ca7;
+    outline-offset: 0.15rem;
+}
+
+@media (max-width: 44rem) {
+
+    /* Stack the sidebar above the tasks when two columns become cramped. */
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+}
