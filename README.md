@@ -2,8 +2,11 @@
 
 Today's List is a browser task manager built for The Odin Project. It opens on **Inbox** and lets you create separate projects, such as **Home** or **Work**. A task has a title, description, due date, and priority. Expand its row to see the details, mark it complete, edit it, move it to another project, or delete it. The app saves project and task changes in the same browser and restores them on reload. [Odin’s Todo List assignment](https://www.theodinproject.com/lessons/node-path-javascript-todo-list#assignment)
 
+**Live demo** [Open Today’s List on GitHub Pages](https://gregwrightbjj.github.io/odin-todo-list/)
+
 ## Quick navigation
 
+- [Try the live site](#try-the-live-site)
 - [Set up a fresh clone](#set-up-a-fresh-clone)
 - [Run the development preview](#run-the-development-preview)
 - [Build and run the production preview](#build-and-run-the-production-preview)
@@ -11,6 +14,18 @@ Today's List is a browser task manager built for The Odin Project. It opens on *
 - [Check the browser behavior](#check-the-browser-behavior)
 - [Troubleshooting](#troubleshooting)
 - [Publish to GitHub Pages](#publish-to-github-pages)
+
+## Try the live site
+
+You can try the published app directly in your browser. A first visit opens **Inbox** and shows **No tasks yet.** Use the steps below to see a task through its full lifecycle.
+
+1. Enter **Home** in **New project** and choose **Add project**. A Home button appears, the task heading changes to **Home**, and the status says **Project added.**
+2. Add **Water plants** with the description **Use a small cup**, a due date, and **High** priority. Choose **Home** as the project and select **Add task**. The row shows the title, date, and written priority.
+3. Expand the row to read the description. Check **Completed**, then select **Edit**. Change the description and choose **Inbox** in the Project dropdown. **Save changes** moves the task and opens Inbox. The checked state stays with the task.
+4. Refresh the page. Expand **Water plants** and check the edited description and completion checkbox. If you moved a task to a different project, select that project after refresh. The page always starts on Inbox.
+5. Delete the task and refresh again. The task stays gone, and the project you created stays in the sidebar.
+
+To see what the browser actually saved, open **Chrome DevTools → Application → Local Storage**, select the live site’s origin, and look for `todays-list:v1`. The value is a JSON snapshot of the projects and their tasks. Changes are stored in the browser profile you use for that address. Opening the app in a different profile or on a different device gives you separate task data.
 
 ## Set up a fresh clone
 
@@ -166,4 +181,6 @@ git subtree push --prefix dist origin gh-pages
 git switch main
 ```
 
-In **Settings → Pages**, choose **Deploy from a branch**, then select **`gh-pages`** and **`/ (root)`**. Once deployment succeeds, open the URL that GitHub shows. Add a test task and refresh to verify that the live site saves it. Add the verified live link to this README on `main`. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+In **Settings → Pages**, this repository uses **Deploy from a branch**, **`gh-pages`**, and **`/ (root)`**. The published branch has `index.html`, `index.css`, and `index.mjs` at its root. Pages serves those built files, so a push to `main` updates the source and README on GitHub. When app code changes, rebuild and publish the deployment branch as well. A README-only edit can be pushed to `main` on its own.
+
+After publishing a build, open the repository’s **Actions** tab and look for a successful **pages build and deployment** run. Then open the live site and repeat the refresh check above. [Deployment runs](https://github.com/Gregwrightbjj/odin-todo-list/actions) · [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
