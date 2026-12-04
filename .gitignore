@@ -1,2 +1,5 @@
-node_modules/ 
-dist/
+# npm recreates this directory by downloading the packages in the lockfile.
+/node_modules/
+
+# Webpack recreates this directory by building the files under src/.
+/dist/
