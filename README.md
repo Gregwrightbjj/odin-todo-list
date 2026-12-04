@@ -1,26 +1,169 @@
 # Today's List
 
-Today's List is a browser task manager built for
-[The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-todo-list).
+Today's List is a browser task manager built for The Odin Project. It opens on **Inbox** and lets you create separate projects, such as **Home** or **Work**. A task has a title, description, due date, and priority. Expand its row to see the details, mark it complete, edit it, move it to another project, or delete it. The app saves project and task changes in the same browser and restores them on reload. [Odin’s Todo List assignment](https://www.theodinproject.com/lessons/node-path-javascript-todo-list#assignment)
 
-Create projects and tasks, set due dates and priorities, and expand a task
-to edit, complete, move, or delete it. The app saves changes in this browser
-and restores them when you reload.
+## Quick navigation
 
-## Run locally
+- [Set up a fresh clone](#set-up-a-fresh-clone)
+- [Run the development preview](#run-the-development-preview)
+- [Build and run the production preview](#build-and-run-the-production-preview)
+- [Follow a task through the app](#follow-a-task-through-the-app)
+- [Check the browser behavior](#check-the-browser-behavior)
+- [Troubleshooting](#troubleshooting)
+- [Publish to GitHub Pages](#publish-to-github-pages)
 
-1. Run `npm ci` to install the tool versions recorded in `package-lock.json`.
-2. Run `npm run dev` and open the localhost address printed in the terminal.
-3. Run `npm run build` to write the production site into `dist/`.
+## Set up a fresh clone
 
-## How it works
+Use the Ubuntu WSL terminal. The current lockfile pins Webpack, its CLI, and its dev server. The dev server requires Node **22.15.0 or newer**. Python 3 is only needed for the optional local preview of the production files.
 
-- `src/model.js` owns the rules and project data.
-- `src/view.js` builds the visible lists and reads form input.
-- `src/storage.js` saves and loads the data as JSON.
-- `src/index.js` connects those pieces and saves changes after each action.
+```bash
+# Run these from the directory where you want to keep the project.
+git clone git@github.com:Gregwrightbjj/odin-todo-list.git
+cd odin-todo-list
 
-## Try it
+# Confirm which folder the terminal is using and which Node it can run.
+pwd
+node --version
+npm --version
 
-Create a project and a task. Edit the task and refresh to check that the
-change survives. Delete the task and refresh again to confirm it stays gone.
+# Install the exact dependencies recorded in package-lock.json.
+# Run this on a fresh clone or when you need to restore the locked install.
+npm ci
+
+# Verify that package.json contains the named shortcuts.
+npm pkg get scripts.dev scripts.build
+```
+
+For an existing copy in this WSL workspace, open it with `cd /mnt/c/Users/lilti/Full_Stack/repos/odin-todo-list` and skip the clone command. You can keep using the packages already installed there. Before moving on, check that the last command lists both entries:
+
+| Script in `package.json` | What npm runs |
+| --- | --- |
+| `dev` | `webpack serve --mode development` |
+| `build` | `webpack --mode production` |
+
+**Why both files matter.** `package.json` names the packages and defines shortcuts such as `dev` and `build`. `package-lock.json` records the exact versions, including dependencies of dependencies. `npm ci` downloads those versions into `node_modules/`. The shortcut names come from this project’s manifest. Keep both manifest files in Git. The ignore rules keep the downloaded `node_modules/` and generated `dist/` outside normal source commits. [npm clean install](https://docs.npmjs.com/cli/v11/commands/npm-ci/) · [npm scripts](https://docs.npmjs.com/cli/v11/commands/npm-run/)
+
+## Run the development preview
+
+```bash
+# Start the development server from the folder containing package.json.
+# Keep this terminal running while you edit files under src/.
+npm run dev
+```
+
+Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). You should see **Today’s List**, **Inbox**, and both forms. Saving source changes triggers a rebuild and updates the preview. The dev server can serve its output from memory. Use the disk build below when you want to check the files you would actually publish.
+
+Use a second WSL terminal in the project folder for Git or the production build. Press **Ctrl+C** in the running server’s terminal to stop it.
+
+## Build and run the production preview
+
+```bash
+# Write the publishable HTML, JavaScript, and CSS into dist/.
+# && only checks for index.html if the build command succeeds.
+npm run build && ls -l dist/index.html
+
+# Serve the generated folder on port 8000. Binding to 127.0.0.1
+# makes this local preview available from the same computer.
+python3 -m http.server --bind 127.0.0.1 --directory dist 8000
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) after the build succeeds. If `dist/index.html` already exists and you only want to preview that build, run just the Python command. To see edits here, run `npm run build` again and reload. Press **Ctrl+C** to stop Python’s server.
+
+The development URL and production preview have different origins. An origin includes the **scheme, host, and port**, so `http://localhost:8080/` and `http://127.0.0.1:8000/` each get their own task storage. The live GitHub Pages URL will also have its own stored data. A fresh Inbox on a different origin is expected.
+
+## Follow a task through the app
+
+Say you create **Home**, add **Water plants** with high priority, complete it, then edit its project to **Inbox**. The form gives the app the task fields and the destination project ID. The model finds the original task by its ID, preserves its completion state, and moves it to Inbox. The entry module saves the changed project list, and the view opens Inbox so you can see where the task landed.
+
+```text
+Form submission
+   → view.js reads the named controls
+   → index.js calls an action
+   → model.js changes the matching record
+   → storage.js saves a JSON snapshot
+   → view.js shows the updated project and task list
+```
+
+| File | What it does |
+| --- | --- |
+| `src/index.html` | Provides the headings, forms, empty lists, and module script tag. |
+| `src/styles.css` | Lays out the sidebar and task panel, stacks them on narrow screens, and styles priority, completion, and keyboard focus. |
+| `src/index.js` | Starts the app, loads saved projects, tracks the active project, connects form actions to the model, and requests a save after data changes. |
+| `src/model.js` | Creates projects and tasks, validates names and dates, and updates records by ID. A snapshot gives the view a copy of the data to display. |
+| `src/storage.js` | Loads and validates saved JSON. It uses the browser key `todays-list:v1` and reports when storage is unreadable or unavailable. |
+| `src/view.js` | Builds the project buttons and task rows, reads forms, and updates the page. Native `details` and `summary` let a task expand from a mouse or keyboard. |
+| `webpack.config.js` | Starts at `src/index.html`. Webpack follows the module script and its imports, including the stylesheet, and produces browser files in `dist/`. |
+
+The model uses `crypto.randomUUID()` for project and task IDs. Two tasks can have the same title and still be edited independently. On reload, the app restores projects and tasks and displays Inbox. Your selected project is temporary. If the browser blocks storage, the app can still accept changes for that visit, with a warning that they may disappear on reload.
+
+## Check the browser behavior
+
+| Try this | Expected result |
+| --- | --- |
+| Open the app on a new origin. | Inbox exists and shows an empty task list. |
+| Add **Home**, then add **Water plants** with a description, due date, and high priority. | Home opens. The row shows the title, due date, and priority. Expanding reveals the description and controls. |
+| Create a second task with the same title and edit one of them. | Only the task you opened changes. |
+| Mark the task complete, then edit it and move it to Inbox. | The task appears in Inbox and stays checked. |
+| Open **DevTools → Application → Local Storage** for the current address. | The key `todays-list:v1` contains JSON for the current projects and tasks. |
+| Refresh, delete the task, and refresh again. | The first refresh preserves the edit. The second preserves the deletion. |
+| Tab to a task summary and press Enter. Narrow the window. | The task expands from the keyboard, focus is visible, and the panels stack at a narrow width. |
+
+## Troubleshooting
+
+| What you see | What to check |
+| --- | --- |
+| `npm error Missing script: "dev"` or `"build"` | Check `pwd` and run `npm pkg get scripts`. npm reads the scripts in this project’s `package.json`. Restore a missing entry using the commands below. |
+| Webpack or its command can’t be found | From the correct project folder, use `npm ci` to restore the locked dependencies if the installed packages are missing. |
+| `dist/index.html` does not exist | Run `npm run build` and read its first error if it fails. The running dev server alone does not prove a disk build exists. |
+| The page says **Webpack is running** and Add project does nothing | That text is from the temporary startup check. The final `src/index.js` should import `mountView` and call it. It should also import `loadProjects` and `saveProjects` from `src/storage.js`, where those functions are exported. A copy of the startup code in `storage.js` leaves the real startup disconnected. |
+| The preview opens but an action fails | Use the localhost address and check the browser Console for its first error. Check the WSL terminal for build errors if the page failed to load. |
+| Tasks are missing on another port | Return to the same address you used when testing. Each origin has its own local storage. |
+
+Run a repair command only for the script that is missing:
+
+```bash
+# Write the preview command under scripts.dev in package.json.
+npm pkg set 'scripts.dev=webpack serve --mode development'
+
+# Write the production command under scripts.build in package.json.
+npm pkg set 'scripts.build=webpack --mode production'
+
+# Check the two values before restarting the preview or running a build.
+npm pkg get scripts.dev scripts.build
+```
+
+## Publish to GitHub Pages
+
+Publishing is optional for the assignment. First verify the production preview and commit your intended source changes on `main`. This branch holds the source files, manifests, and README.
+
+```bash
+# Check that you are on main with your completed source committed.
+git status -sb
+git push -u origin main
+
+# First deployment only: create a local branch to hold the build.
+git branch gh-pages
+
+# For each deployment, build from the latest source on the deployment branch.
+git switch gh-pages
+git merge main --no-edit
+npm run build && ls -l dist/index.html
+```
+
+Stop if the build fails. After it succeeds, publish the contents of `dist/` at the root of the remote deployment branch.
+
+```bash
+# The build folder is ignored on the source branch. Force-add these
+# generated files only for this deployment commit and review the list.
+git add -f -- dist/
+git diff --cached --name-only
+git commit -m "Build Todo List for GitHub Pages"
+
+# Push the contents of dist/ as the branch root, where Pages finds index.html.
+git subtree push --prefix dist origin gh-pages
+
+# Return to your source branch for future edits.
+git switch main
+```
+
+In **Settings → Pages**, choose **Deploy from a branch**, then select **`gh-pages`** and **`/ (root)`**. Once deployment succeeds, open the URL that GitHub shows. Add a test task and refresh to verify that the live site saves it. Add the verified live link to this README on `main`. [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
