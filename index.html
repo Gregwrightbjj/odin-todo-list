@@ -1,0 +1,63 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Today's List</title><script type=module src=index.mjs></script><link rel=stylesheet href=index.css></head><body>
+    <main class=workspace>
+        <header>
+            <h1>Today’s List</h1>
+            
+            <p id=status role=status></p>
+        </header>
+
+        <aside aria-labelledby=projects-heading>
+            <h2 id=projects-heading>Projects</h2>
+
+            
+            <ul id=projects></ul>
+
+            <form id=project-form>
+                
+                <label for=project-name>New project</label>
+                <input id=project-name name=name maxlength=60 required>
+                <button type=submit>Add project</button>
+            </form>
+        </aside>
+
+        <section aria-labelledby=project-heading>
+            
+            <h2 id=project-heading tabindex=-1>Inbox</h2>
+            <ul id=tasks></ul>
+
+            
+            <form id=task-form aria-labelledby=form-heading>
+                <h3 id=form-heading>New task</h3>
+
+                <label for=task-title>Title</label>
+                <input id=task-title name=title maxlength=120 required>
+
+                <label for=description>Description</label>
+                <textarea id=description name=description rows=3></textarea>
+
+                <label for=due-date>Due date</label>
+                <input id=due-date name=dueDate type=date max=9999-12-31 required>
+
+                <label for=priority>Priority</label>
+                <select id=priority name=priority>
+                    <option value=normal>Normal</option>
+                    <option value=high>High</option>
+                    <option value=low>Low</option>
+                </select>
+
+                <label for=destination>Project</label>
+                
+                <select id=destination name=projectId></select>
+
+                <div class=actions>
+                    <button type=submit id=save-task>Add task</button>
+
+                    
+                    <button type=button id=cancel-edit hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+
+</body></html>
