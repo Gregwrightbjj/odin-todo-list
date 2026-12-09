@@ -70,6 +70,17 @@ Open the address Webpack prints, usually [http://localhost:8080/](http://localho
 
 Use a second WSL terminal in the project folder for Git or the production build. Press **Ctrl+C** in the running server’s terminal to stop it.
 
+### If saved changes only appear after restarting Webpack
+
+If refreshing still shows the old page, check whether Webpack compiles again after a save. WSL can miss file-change notifications for projects on the Windows drive under `/mnt/c`. Polling checks for saved changes every second. To test it for one session, stop the current dev server with **Ctrl+C**, then run this from the project root.
+
+```bash
+# Check for file changes every second during this preview session.
+WATCHPACK_POLLING=1000 CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=1000 npm run dev
+```
+
+Save a small change in `src/`. The terminal should compile while the same server keeps running. If the red overlay points to `chrome-extension://`, test the same URL in Incognito with the extension off. [Permanent setup and browser troubleshooting](https://github.com/Gregwrightbjj/Full_Stack/blob/main/JAVASCRIPT_CHEAT_SHEET.md#fix-stale-webpack-previews-and-live-reload-in-wsl)
+
 ## Build and run the production preview
 
 ```bash
