@@ -32,13 +32,19 @@ To see what the browser actually saved, open **Chrome DevTools â†’ Application â
 Use the Ubuntu WSL terminal. The current lockfile pins Webpack, its CLI, and its dev server. The dev server requires Node **22.15.0 or newer**. Python 3 is only needed for the optional local preview of the production files.
 
 ```bash
-# Run these from the directory where you want to keep the project.
+# Clone from GitHub over SSH. Expect an odin-todo-list folder.
 git clone git@github.com:Gregwrightbjj/odin-todo-list.git
+
+# Enter the new project so npm finds its package.json.
 cd odin-todo-list
 
-# Confirm which folder the terminal is using and which Node it can run.
+# Check that the path ends in odin-todo-list.
 pwd
+
+# Show the installed Node version. Expect a version beginning with v.
 node --version
+
+# Show the installed npm version. Expect a version number.
 npm --version
 
 # Install the exact dependencies recorded in package-lock.json.
@@ -163,26 +169,35 @@ npm pkg get scripts.dev scripts.build
 Publishing is optional for the assignment. First verify the production preview and commit your intended source changes on `main`. This branch holds the source files, manifests, and README.
 
 ```bash
-# Check that you are on main with your completed source committed.
+# Expect main with your completed source committed before switching branches.
 git status -sb
+
+# Push the source to GitHub. Expect main to update or be up to date.
 git push -u origin main
 
 # First deployment only: create a local branch to hold the build.
 git branch gh-pages
 
-# For each deployment, build from the latest source on the deployment branch.
+# Switch to the local deployment branch. Expect Git to report gh-pages.
 git switch gh-pages
+
+# Bring in the source changes from main. Resolve any conflict before building.
 git merge main --no-edit
+
+# Build the publishable files. Expect a successful compile and dist/index.html.
 npm run build && ls -l dist/index.html
 ```
 
 Stop if the build fails. After it succeeds, publish the contents of `dist/` at the root of the remote deployment branch.
 
 ```bash
-# The build folder is ignored on the source branch. Force-add these
-# generated files only for this deployment commit and review the list.
+# Force-add the ignored generated files on the local deployment branch.
 git add -f -- dist/
+
+# Review the staged paths. Expect only files under dist/.
 git diff --cached --name-only
+
+# Save the build. Expect a new local gh-pages commit when files changed.
 git commit -m "Build Todo List for GitHub Pages"
 
 # Push the contents of dist/ as the branch root, where Pages finds index.html.
