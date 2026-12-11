@@ -18,6 +18,7 @@ Add, finish, and move **Water plants** to Inbox, then refresh to check that it s
 - [Set up a fresh clone](#set-up-a-fresh-clone)
 - [Run the development preview](#run-the-development-preview)
 - [Build and run the production preview](#build-and-run-the-production-preview)
+- [Follow Water plants from Home to Inbox](#follow-water-plants-from-home-to-inbox)
 - [Follow a task through the app](#follow-a-task-through-the-app)
 - [Check the browser behavior](#check-the-browser-behavior)
 - [Troubleshooting](#troubleshooting)
@@ -110,6 +111,28 @@ python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) after the build succeeds. If `dist/index.html` already exists and you only want to preview that build, run just the Python command. To see edits here, run `npm run build` again and reload. Press **Ctrl+C** to stop Python’s server.
 
 The development URL and production preview have different origins. An origin includes the **scheme, host, and port**, so `http://localhost:8080/` and `http://127.0.0.1:8000/` each get their own task storage. The live GitHub Pages URL will also have its own stored data. A fresh Inbox on a different origin is expected.
+
+## Follow Water plants from Home to Inbox
+
+#### 1. Home · before the move
+
+![Water plants is checked in Home](docs/screenshots/todo-water-plants-home.png)
+
+Create **Home**, add **Water plants** with the description **Use a small cup**, choose a due date and **High** priority, and open the task. Check **Completed**. Look for **Home** above the task and the checkmark below it.
+
+#### 2. Inbox · after saving the move
+
+![Water plants has moved to Inbox and is still checked](docs/screenshots/todo-water-plants-inbox.png)
+
+Click **Edit**, change the **Project** dropdown to **Inbox**, then click **Save changes**. The app opens Inbox and shows the same checked task. Click **Home** to confirm the old list is empty.
+
+#### 3. Inbox · after refreshing
+
+![After a browser refresh, Water plants is still in Inbox with Completed checked](docs/screenshots/todo-water-plants-after-refresh.png)
+
+Refresh the same page. The app starts in Inbox. Expand the task again and check the title, **Use a small cup**, and the **Completed** box.
+
+**How to read it.** Compare the project heading and checkbox in all three pictures. The heading changes from Home to Inbox when you save. The checkmark stays on. After refresh, the temporary **Task saved.** message goes away, but the row comes back from the data saved in this browser.
 
 ## Follow a task through the app
 
