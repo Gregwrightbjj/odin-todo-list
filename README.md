@@ -6,6 +6,10 @@ Today's List is a browser task manager built for The Odin Project. It opens on *
 
 ## Visual walkthrough
 
+![Today’s List with projects on the left and the Inbox and new-task form on the right](docs/screenshots/todo-list-browser.png)
+
+**How to read it.** Choose a project on the left. Its task list and the form for a new task appear on the right.
+
 Add, finish, and move **Water plants** to Inbox, then refresh to check that it stayed saved. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-todo-list.md)
 
 ## Quick navigation
