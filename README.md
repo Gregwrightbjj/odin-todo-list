@@ -4,6 +4,10 @@ Today's List is a browser task manager built for The Odin Project. It opens on *
 
 **Live demo** [Open Today’s List on GitHub Pages](https://gregwrightbjj.github.io/odin-todo-list/)
 
+## Visual walkthrough
+
+Add, finish, and move **Water plants** to Inbox, then refresh to check that it stayed saved. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-todo-list.md)
+
 ## Quick navigation
 
 - [Try the live site](#try-the-live-site)
