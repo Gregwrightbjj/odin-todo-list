@@ -1,4 +1,4 @@
-# Today's List
+# Project 11 · Today's List
 
 Today's List is a browser task manager built for The Odin Project. It opens on **Inbox** and lets you create separate projects, such as **Home** or **Work**. A task has a title, description, due date, and priority. Expand its row to see the details, mark it complete, edit it, move it to another project, or delete it. The app saves project and task changes in the same browser and restores them on reload. [Odin’s Todo List assignment](https://www.theodinproject.com/lessons/node-path-javascript-todo-list#assignment)
 
