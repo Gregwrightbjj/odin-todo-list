@@ -134,6 +134,8 @@ Refresh the same page. The app starts in Inbox. Expand the task again and check 
 
 **How to read it.** Compare the project heading and checkbox in all three pictures. The heading changes from Home to Inbox when you save. The checkmark stays on. After refresh, the temporary **Task saved.** message goes away, but the row comes back from the data saved in this browser.
 
+**What you just did.** You moved **Water plants** without losing its checked status. When it still appears checked in **Inbox** after a refresh, you’ve confirmed the app saved both the move and the checkbox in browser storage.
+
 ## Follow a task through the app
 
 Say you create **Home**, add **Water plants** with high priority, complete it, then edit its project to **Inbox**. The form gives the app the task fields and the destination project ID. The model finds the original task by its ID, preserves its completion state, and moves it to Inbox. The entry module saves the changed project list, and the view opens Inbox so you can see where the task landed.
@@ -173,14 +175,16 @@ The model uses `crypto.randomUUID()` for project and task IDs. Two tasks can hav
 
 ## Troubleshooting
 
-| What you see | What to check |
-| --- | --- |
-| `npm error Missing script: "dev"` or `"build"` | Check `pwd` and run `npm pkg get scripts`. npm reads the scripts in this project’s `package.json`. Restore a missing entry using the commands below. |
-| Webpack or its command can’t be found | From the correct project folder, use `npm ci` to restore the locked dependencies if the installed packages are missing. |
-| `dist/index.html` does not exist | Run `npm run build` and read its first error if it fails. The running dev server alone does not prove a disk build exists. |
-| The page says **Webpack is running** and Add project does nothing | That text is from the temporary startup check. The final `src/index.js` should import `mountView` and call it. It should also import `loadProjects` and `saveProjects` from `src/storage.js`, where those functions are exported. A copy of the startup code in `storage.js` leaves the real startup disconnected. |
-| The preview opens but an action fails | Use the localhost address and check the browser Console for its first error. Check the WSL terminal for build errors if the page failed to load. |
-| Tasks are missing on another port | Return to the same address you used when testing. Each origin has its own local storage. |
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| `Missing script: "dev"` or `"build"` | npm couldn't find the shortcut in the current project's `package.json`. Webpack didn't start. | Confirm the folder with `pwd` and the saved shortcuts with `npm pkg get scripts`. Restore a missing shortcut using the repair steps below. |
+| Webpack or its command can't be found | npm found the shortcut, but one of its tools may be missing from this clone. | Use the install step under **Set up a fresh clone** to restore the dependencies. |
+| `dist/index.html` is missing | There is no production entry page on disk. | Run the build step and read its first error. If npm just reported a missing build shortcut, fix that first. |
+| **Webpack is running** stays on screen and Add project does nothing | The starter test page loaded, but the finished task app hasn't started. | Open `src/index.js` and confirm it imports and calls `mountView`. It also needs to import `loadProjects` and `saveProjects` from `src/storage.js`. |
+| The published page opens blank, or the preview opens and a click fails | The browser may have loaded the HTML while a script failed to load or run. | Open **F12 → Network**, refresh, and check for a `404` on the app script. If the script loaded, open **Console** and look for the first app error. |
+| Tasks are missing on another port | The browser stores tasks separately for each address and port. | Return to the exact address and port where you made the tasks. |
+
+**How to read it.** If `Missing script: "build"` appears before the file check, fix the shortcut first. Checking `dist/index.html` again only makes sense after Webpack has had a chance to create it. [Webpack starter troubleshooting](https://github.com/Gregwrightbjj/odin-webpack-starter#troubleshooting)
 
 Run a repair command only for the script that is missing:
 
