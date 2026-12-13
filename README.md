@@ -64,6 +64,8 @@ npm ci
 npm pkg get scripts.dev scripts.build
 ```
 
+**What these commands do.** Git downloads the repository and its history into `odin-todo-list`. The folder changes put the following project commands inside the clone. npm installs the versions recorded in the lockfile into node_modules. npm prints the project’s saved script definitions so you can check the setup. The version command prints what this terminal is actually running.
+
 For an existing copy in this WSL workspace, open it with `cd /mnt/c/Users/lilti/Full_Stack/repos/odin-todo-list` and skip the clone command. You can keep using the packages already installed there. Before moving on, check that the last command lists both entries:
 
 | Script in `package.json` | What npm runs |
@@ -81,6 +83,8 @@ For an existing copy in this WSL workspace, open it with `cd /mnt/c/Users/lilti/
 npm run dev
 ```
 
+**What these commands do.** Webpack starts the local development preview.
+
 Open the address Webpack prints, usually [http://localhost:8080/](http://localhost:8080/). You should see **Today’s List**, **Inbox**, and both forms. Saving source changes triggers a rebuild and updates the preview. The dev server can serve its output from memory. Use the disk build below when you want to check the files you would actually publish.
 
 Use a second WSL terminal in the project folder for Git or the production build. Press **Ctrl+C** in the running server’s terminal to stop it.
@@ -93,6 +97,8 @@ If refreshing still shows the old page, check whether Webpack compiles again aft
 # Check for file changes every second during this preview session.
 WATCHPACK_POLLING=1000 CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=1000 npm run dev
 ```
+
+**What these commands do.** Webpack starts the local development preview and polls for file changes with these settings.
 
 Save a small change in `src/`. The terminal should compile while the same server keeps running. If the red overlay points to `chrome-extension://`, test the same URL in Incognito with the extension off. [Permanent setup and browser troubleshooting](https://github.com/Gregwrightbjj/Full_Stack/blob/main/JAVASCRIPT_CHEAT_SHEET.md#fix-stale-webpack-previews-and-live-reload-in-wsl)
 
@@ -107,6 +113,8 @@ npm run build && ls -l dist/index.html
 # makes this local preview available from the same computer.
 python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 ```
+
+**What these commands do.** Python serves the built files in dist on localhost port 8000 while the terminal process runs. Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists.
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) after the build succeeds. If `dist/index.html` already exists and you only want to preview that build, run just the Python command. To see edits here, run `npm run build` again and reload. Press **Ctrl+C** to stop Python’s server.
 
@@ -161,6 +169,8 @@ Form submission
 
 The model uses `crypto.randomUUID()` for project and task IDs. Two tasks can have the same title and still be edited independently. On reload, the app restores projects and tasks and displays Inbox. Your selected project is temporary. If the browser blocks storage, the app can still accept changes for that visit, with a warning that they may disappear on reload.
 
+**Why saving the rows is different from saving the rules.** A task’s title and checked state can be written as JSON, which is text the browser can store. The action that toggles a task is JavaScript code. On reload, the app reads the data back and the JavaScript modules supply the actions again. Try checking Water plants and refreshing. Seeing a checked box tells you the saved value came back, and toggling it again shows the app reconnected the action.
+
 ## Check the browser behavior
 
 | Try this | Expected result |
@@ -172,6 +182,8 @@ The model uses `crypto.randomUUID()` for project and task IDs. Two tasks can hav
 | Open **DevTools → Application → Local Storage** for the current address. | The key `todays-list:v1` contains JSON for the current projects and tasks. |
 | Refresh, delete the task, and refresh again. | The first refresh preserves the edit. The second preserves the deletion. |
 | Tab to a task summary and press Enter. Narrow the window. | The task expands from the keyboard, focus is visible, and the panels stack at a narrow width. |
+
+**Follow one example.** With **Water plants** checked in **Home**, edit it and choose **Inbox**. The task keeps its checked state while its project changes. A refresh clears the JavaScript state from the old page. The new page reads its saved data from browser storage. Seeing the task still checked in Inbox confirms both values were saved.
 
 ## Troubleshooting
 
@@ -199,6 +211,8 @@ npm pkg set 'scripts.build=webpack --mode production'
 npm pkg get scripts.dev scripts.build
 ```
 
+**What these commands do.** npm writes the project settings or named scripts to package.json. npm prints the project’s saved script definitions so you can check the setup.
+
 ## Publish to GitHub Pages
 
 Publishing is optional for the assignment. First verify the production preview and commit your intended source changes on `main`. This branch holds the source files, manifests, and README.
@@ -223,6 +237,8 @@ git merge main --no-edit
 npm run build && ls -l dist/index.html
 ```
 
+**What these commands do.** Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists. Git creates a branch name at the current commit. Git checks out the named branch. The following commands use that branch. Git brings the referenced branch’s work into the current branch using the merge settings in the command. Git sends the commits for the named branch to GitHub. Status shows the current branch and whether files or commits are still pending.
+
 Stop if the build fails. After it succeeds, publish the contents of `dist/` at the root of the remote deployment branch.
 
 ```bash
@@ -241,6 +257,8 @@ git subtree push --prefix dist origin gh-pages
 # Return to your source branch for future edits.
 git switch main
 ```
+
+**What these commands do.** Git stages `dist/` for the next snapshot and shows what is staged for review. Git checks out the named branch. The following commands use that branch. Git saves the staged snapshot as a local commit. Git publishes the contents of dist at the root of the gh-pages branch.
 
 In **Settings → Pages**, this repository uses **Deploy from a branch**, **`gh-pages`**, and **`/ (root)`**. The published branch has `index.html`, `index.css`, and `index.mjs` at its root. Pages serves those built files, so a push to `main` updates the source and README on GitHub. When app code changes, rebuild and publish the deployment branch as well. A README-only edit can be pushed to `main` on its own.
 
