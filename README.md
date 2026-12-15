@@ -263,3 +263,7 @@ git switch main
 In **Settings → Pages**, this repository uses **Deploy from a branch**, **`gh-pages`**, and **`/ (root)`**. The published branch has `index.html`, `index.css`, and `index.mjs` at its root. Pages serves those built files, so a push to `main` updates the source and README on GitHub. When app code changes, rebuild and publish the deployment branch as well. A README-only edit can be pushed to `main` on its own.
 
 After publishing a build, open the repository’s **Actions** tab and look for a successful **pages build and deployment** run. Then open the live site and repeat the refresh check above. [Deployment runs](https://github.com/Gregwrightbjj/odin-todo-list/actions) · [GitHub Pages publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## What you just did
+
+You connected a task edit to the model, the screen, and browser storage. Moving a completed **Water plants** task from Home to Inbox keeps its ID and checked state. Finding it in Inbox after a refresh shows that the browser saved the move and the app loaded it again.
