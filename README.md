@@ -122,6 +122,10 @@ The development URL and production preview have different origins. An origin inc
 
 ## Follow Water plants from Home to Inbox
 
+- **Step 1** - Add Water plants to Home and mark it complete.
+- **Step 2** - Move the task to Inbox and check that it stays complete.
+- **Step 3** - Refresh and check that the completed task is still in Inbox.
+
 #### 1. Home · before the move
 
 ![Water plants is checked in Home](docs/screenshots/todo-water-plants-home.png)
